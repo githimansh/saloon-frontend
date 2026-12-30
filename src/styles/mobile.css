@@ -1,0 +1,562 @@
+.table-pan { display: none; }
+@media screen and (max-width: 700px) {
+  .table-pan {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .table-pan button { min-height: 34px; font-size: 12px; }
+  .scroll .actions > div { width: max-content; }
+}
+@media screen {
+  :root {
+    --label-size: clamp(13px, 1.25vw, 14px);
+    --title-size: clamp(17px, 1.7vw, 20px);
+  }
+  article h2,
+  dialog h2 {
+    font-size: var(--title-size);
+    overflow-wrap: anywhere;
+  }
+  form label,
+  form legend,
+  .profile fieldset {
+    font-size: var(--label-size);
+  }
+  .fields,
+  .client,
+  .add,
+  .summary,
+  .tools,
+  .printtools,
+  .metrics section > div,
+  .popular > div,
+  .profile header > div,
+  .check,
+  .plot,
+  .bill label,
+  .bill .summary footer button {
+    min-width: 0;
+  }
+  .check,
+  .summary > div,
+  .bill .summary footer button,
+  .metrics strong,
+  .overview strong,
+  .legend,
+  .profile header,
+  dialog p {
+    overflow-wrap: anywhere;
+  }
+  .check input {
+    flex-shrink: 0;
+  }
+  select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .performance header select {
+    width: min(100%, 14rem);
+  }
+  .bill td select {
+    width: 115px;
+  }
+  .printtools select {
+    flex: 0 1 165px;
+  }
+  .printtools button {
+    flex-shrink: 0;
+  }
+  /* Use a viewport-bounded picker where the browser exposes its option panel. */
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select,
+    .tools select,
+    .bill td select {
+      display: block;
+      position: relative;
+      padding-inline-end: 28px;
+    }
+    :root body select > button,
+    :root body select > button:hover {
+      all: unset;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 0 !important;
+      padding: 0 !important;
+      font: inherit !important;
+      color: inherit;
+    }
+    select selectedcontent {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    select::picker-icon {
+      color: var(--accent);
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+    }
+    select::picker(select) {
+      box-sizing: border-box;
+      min-width: 0;
+      width: clamp(170px, anchor-size(width), 420px);
+      max-width: calc(100dvw - 24px);
+      max-height: min(45dvh, 340px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 4px;
+      border: 1px solid var(--field);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 8px 25px #152b2226;
+    }
+    select option {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      padding: 9px;
+      line-height: 1.4;
+      font-size: 14px;
+      border-radius: 6px;
+    }
+    select option:is(:checked, :hover, :focus-visible) {
+      background: var(--tint);
+      color: var(--accent);
+    }
+    select option::checkmark {
+      flex: none;
+    }
+  }
+  .upload label {
+    position: relative;
+    min-width: 0;
+  }
+  .upload input[type="file"].sr-only {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    inset: 0;
+    margin: 0;
+  }
+  .profile form,
+  .profile fieldset,
+  .profile fieldset > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  dialog[open] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+    overscroll-behavior: contain;
+    overflow: auto;
+  }
+  dialog[open] > header {
+    position: sticky;
+    top: -15px;
+    z-index: 3;
+    background: var(--paper);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dialog[open] > header button {
+    margin-left: auto;
+  }
+  dialog[open]:has(> form) {
+    width: min(640px, 94vw);
+  }
+  dialog[open]:has(> form.bill) {
+    width: min(1160px, 96vw);
+  }
+  dialog[open]:has(.preview) {
+    width: min(792px, 96vw);
+  }
+  dialog[open] h2 {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .scrim {
+    display: none;
+  }
+  .layout main,
+  article,
+  .fields > * {
+    min-width: 0;
+  }
+  summary img {
+    height: 32px;
+    object-fit: contain;
+  }
+}
+@media screen and (max-width: 850px) {
+  @supports (appearance: base-select) {
+    select::picker(select) {
+      width: anchor-size(width);
+      max-height: min(42dvh, 300px);
+    }
+    select option {
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .bill td select::picker(select),
+    .tools select::picker(select) {
+      position-area: none;
+      inset: 0;
+      margin: auto;
+      width: min(340px, calc(100dvw - 32px));
+      height: fit-content;
+      max-height: 65dvh;
+    }
+  }
+  .bill .add label,
+  .profile label,
+  .client label,
+  .summary label {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .bill .add,
+  .bill .client {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .bill .add button,
+  .bill .client label:last-child {
+    grid-column: 1 / -1;
+  }
+  .profile small,
+  .performance small {
+    font-size: 12px;
+  }
+  .bill .summary > div {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .bill .summary .payable {
+    font-size: 17px;
+  }
+  .bill .summary > div b {
+    text-align: right;
+  }
+  .bill .summary footer {
+    flex-wrap: wrap;
+  }
+  .bill .summary footer button {
+    flex: 1 1 auto;
+  }
+  .performance header select {
+    width: 100%;
+  }
+  .scrim,
+  .scrim:hover {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #172d2580;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+  }
+  aside.open {
+    top: 0;
+    height: 100dvh;
+    width: min(285px, 83vw);
+    overscroll-behavior: contain;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  nav a {
+    min-height: 44px;
+  }
+  html:has(.scrim) {
+    overflow: hidden;
+  }
+  .top {
+    gap: 7px;
+    padding: 8px 10px;
+    align-items: center;
+  }
+  .heading {
+    min-width: 0;
+    flex: 1;
+  }
+  .heading h1 {
+    font-size: clamp(16px, 4.5vw, 21px);
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+  }
+  .top .mobile {
+    padding-right: 6px;
+    min-height: 38px;
+  }
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  button {
+    min-height: 39px;
+  }
+  .theme button,
+  .switch button {
+    min-height: 32px;
+  }
+  .fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  }
+  .profile .upload {
+    flex-wrap: wrap;
+  }
+  .profile footer {
+    gap: 8px;
+  }
+  .profile footer p {
+    flex-basis: 100%;
+  }
+  .tools header {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1.3fr;
+    gap: 5px;
+  }
+  .tools input[type="date"],
+  .tools select {
+    width: 100%;
+    min-height: 36px;
+    font-size: 12px;
+    padding: 4px;
+  }
+  .tools select {
+    padding-inline-end: 24px;
+  }
+  .tools input::-webkit-calendar-picker-indicator {
+    margin: 0;
+    padding: 0;
+  }
+  .search {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .search input {
+    width: 100%;
+    min-width: 0;
+  }
+  article {
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+  }
+  .performance section,
+  .performance .popular {
+    min-width: 0;
+  }
+  .downloads > div {
+    margin: auto;
+  }
+}
+@media screen and (max-width: 700px) {
+  dialog[open] {
+    padding: 12px;
+    max-height: 92dvh;
+  }
+  dialog[open] > header {
+    top: -12px;
+    padding-top: 5px;
+  }
+  dialog[open] .fields,
+  .login form,
+  .profile form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog[open] form {
+    gap: 10px;
+  }
+  dialog[open] form > button {
+    width: 100%;
+  }
+  .scroll {
+    max-height: min(54dvh, 440px);
+    overflow: auto;
+    scrollbar-color: var(--field) var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+  .scroll table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll th,
+  .scroll td {
+    padding: 7px 9px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .scroll td {
+    background: var(--paper);
+  }
+  .scroll tr:nth-child(even) td {
+    background: var(--bg);
+  }
+  .scroll th:first-child,
+  .scroll td:first-child {
+    max-width: min(65vw, 22rem);
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .scroll th:first-child {
+    z-index: 2;
+  }
+  .scroll td button {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .scroll .badge {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .bill td select {
+    min-width: 115px;
+  }
+  .bill td input {
+    min-width: 60px;
+  }
+  .downloads > div {
+    width: 100%;
+  }
+  .downloads .new-invoice {
+    flex-basis: 100%;
+  }
+  .downloads button {
+    flex: 1;
+  }
+  .bill .client,
+  .bill .add {
+    gap: 9px;
+  }
+  .bill .add button,
+  .bill .summary button {
+    min-height: 43px;
+    font-size: 14px;
+  }
+  .bill .summary button {
+    white-space: normal;
+  }
+  .bill .summary footer {
+    flex-wrap: wrap;
+  }
+  .bill label,
+  .profile label {
+    font-size: 13px;
+  }
+  .bill .scroll:has(tbody:empty) {
+    display: none;
+  }
+  .performance header {
+    flex-wrap: wrap;
+  }
+  .performance header select {
+    max-width: 100%;
+  }
+  .plot footer {
+    gap: 3px;
+  }
+  .plot small {
+    font-size: 9px;
+  }
+  .stat b {
+    font-size: 16px;
+  }
+  .overview header {
+    gap: 5px;
+  }
+  .popular .legend {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .popular > div:last-child {
+    min-width: 0;
+  }
+  .tools:empty {
+    display: none;
+  }
+  .metrics section > div {
+    min-width: 0;
+  }
+  .metrics section {
+    overflow-wrap: anywhere;
+  }
+  .top summary strong,
+  .heading small {
+    display: none;
+  }
+  .top summary {
+    padding: 2px;
+    gap: 2px;
+  }
+  .login .welcome .brand {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 520px) {
+  .bill .client,
+  .bill .add {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bill .client label,
+  .bill .add label:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+  .summary footer button {
+    width: 100%;
+  }
+  .metrics section {
+    padding: 9px;
+  }
+  .metrics section i {
+    position: static;
+    float: right;
+  }
+  .metrics strong {
+    clear: both;
+  }
+  .profile .upload img {
+    max-width: 100%;
+  }
+  .tools header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .tools select {
+    grid-column: 1/-1;
+  }
+  .tools input[type="date"] {
+    font-size: 14px;
+  }
+  .top:has(.tools header) {
+    position: relative;
+    z-index: 3;
+  }
+  .downloads button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}

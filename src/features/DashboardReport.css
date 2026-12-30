@@ -1,0 +1,119 @@
+dialog[open]:has(.business-report) {
+  width: min(860px, 96vw);
+}
+.business-report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.report-options,
+.report-actions,
+.page-controls,
+.report-options label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.report-options legend {
+  margin-bottom: 5px;
+}
+.report-options label {
+  gap: 5px;
+  font-weight: 400;
+}
+.report-options input[type="checkbox"] {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+}
+.report-actions a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.page-controls {
+  justify-content: center;
+  gap: 7px;
+}
+.pdf-page {
+  background: #e8e8e8;
+  overflow: auto;
+  max-height: 58dvh;
+  overscroll-behavior: contain;
+  border: 1px solid #ccc;
+}
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  max-width: none;
+  background: white;
+}
+.pdf-sheet {
+  position: relative;
+}
+.pdf-text {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: clip;
+  line-height: 1;
+  text-size-adjust: none;
+  --min-font-size: 1;
+}
+.pdf-text :is(span, br) {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(calc(1 / var(--min-font-size)));
+  cursor: text;
+  color: transparent;
+  font-size: calc(
+    var(--total-scale-factor) * var(--min-font-size) * var(--font-height)
+  );
+}
+.pdf-text span::selection {
+  background: #53967b55;
+}
+.report-options input {
+  accent-color: var(--accent);
+}
+.pdf-print {
+  position: fixed;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  border: none;
+}
+@media (max-width: 600px) {
+  .report-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .report-options label {
+    flex-wrap: nowrap;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .page-controls button,
+  .report-actions button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .pdf-page {
+    max-height: 52dvh;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,122 @@
+tr.staff-click {
+  cursor: pointer;
+}
+tr.staff-click:hover td {
+  background: var(--tint);
+}
+.staff-click button.staff-link {
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+dialog:has(.staff-view) {
+  width: min(900px, 94vw);
+}
+.staff-view {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 12px;
+}
+.staff-view p,
+.staff-view h3 {
+  margin: 0;
+}
+.staff-view p:not(.error),
+.staff-bio {
+  color: var(--muted);
+  font-size: 13px;
+}
+.staff-bio,
+.staff-periods,
+.staff-dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+}
+.staff-bio span {
+  overflow-wrap: anywhere;
+}
+.staff-periods {
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.staff-periods button {
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.staff-periods button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+.staff-dates label {
+  flex: 1;
+  min-width: 135px;
+}
+.staff-dates input {
+  width: 100%;
+  min-width: 0;
+}
+.staff-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 10px;
+}
+.staff-numbers > div {
+  color: var(--muted);
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.staff-numbers > div:last-child {
+  background: var(--tint);
+}
+.staff-numbers strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 27px);
+  color: var(--ink);
+  margin-top: 6px;
+}
+.staff-numbers svg {
+  display: inline-block;
+  color: var(--accent);
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.staff-view .scroll {
+  max-height: 36vh;
+  overflow: auto;
+}
+@media (max-width: 580px) {
+  .staff-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .staff-numbers > div {
+    padding: 10px;
+  }
+  .staff-numbers > div:last-child {
+    grid-column: 1/-1;
+  }
+  .staff-periods button {
+    padding: 7px 10px;
+  }
+  .staff-numbers svg {
+    display: block;
+    margin-bottom: 4px;
+  }
+}

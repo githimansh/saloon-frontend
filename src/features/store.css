@@ -1,0 +1,416 @@
+.profile header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.profile header > svg {
+  color: white;
+  background: #24684f;
+  border-radius: 10px;
+  padding: 7px;
+  width: 39px;
+  height: 39px;
+}
+.profile fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+.profile .wide {
+  grid-column: 1/-1;
+}
+.profile textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 9px;
+  background: var(--paper);
+  border: 1px solid var(--field);
+  border-radius: 7px;
+  font-weight: 400;
+}
+.profile footer {
+  margin: 0;
+}
+.profile footer p {
+  margin-right: auto;
+}
+.upload {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--field);
+  margin-top: 6px;
+  min-height: 105px;
+  background: var(--bg);
+}
+.upload img {
+  max-width: 46%;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border-radius: 6px;
+}
+.upload label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  background: var(--tint);
+  border-radius: 6px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.upload label:focus-within {
+  outline: 2px solid;
+}
+.upload small {
+  margin: 4px 0;
+}
+@media (max-width: 760px) {
+  .profile fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.printtools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.preview {
+  overflow: auto;
+  background: var(--bg);
+  padding: 10px;
+}
+.sheet {
+  background: white;
+  color: #111;
+  margin: auto;
+  overflow-wrap: anywhere;
+  font:
+    14px/1.42 Arial,
+    sans-serif;
+}
+.a4 {
+  width: 186mm;
+}
+.preview .sheet {
+  box-shadow: 0 2px 8px #0002;
+  outline: 8px solid white;
+}
+.preview {
+  padding: 16px;
+  border-radius: 10px;
+}
+.zoom {
+  margin: 0 auto 8px;
+}
+.sheet {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+}
+.a4 .mast > div {
+  border-left: 3px solid;
+  padding-left: 12px;
+}
+.a4 .mast strong {
+  display: block;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-bottom: 6px;
+}
+.a4 .mast img {
+  width: 26%;
+  height: 98px;
+  max-height: 98px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+.a4 .meta b:nth-child(2) {
+  background: #111;
+  color: white;
+  border-radius: 5px;
+  padding: 3px 16px;
+  font-size: 14px;
+}
+.a4 .meta b:first-child {
+  font-size: 17px;
+}
+.a4 .buyer {
+  align-items: stretch;
+  padding: 10px 15px;
+}
+.a4 .buyer > div {
+  min-width: 0;
+}
+.a4 .buyer > div + div {
+  border-left: 2px solid;
+}
+.a4 table:first-of-type :is(td, th):nth-child(n + 5) {
+  text-align: right;
+}
+.a4 table:first-of-type :is(td, th):is(:first-child, :nth-child(4)) {
+  text-align: center;
+}
+.a4 table:first-of-type th {
+  white-space: nowrap;
+}
+.a4 table + table {
+  break-inside: avoid;
+}
+.a4 table + table td:first-child {
+  width: 66%;
+  padding-left: 22px;
+}
+.a4 table + table td {
+  padding-block: 3px;
+}
+.a4 table + table th,
+.a4 .terms b,
+.a4 .bold {
+  font-size: 17px;
+  background: #e6e6e6;
+}
+.a4 .terms {
+  padding: 0 14px 10px;
+}
+.a4 .terms b {
+  margin: 0 -14px 8px;
+  padding: 4px 12px;
+  break-after: avoid;
+}
+.a4 .thanks {
+  border-width: 2px;
+}
+.a4 .thanks b {
+  font-size: 16px;
+}
+.a4 .sign img {
+  height: 58px;
+  object-fit: contain;
+  width: 156px;
+  padding-bottom: 5px;
+}
+.thermal .mast {
+  display: flex;
+  flex-direction: column-reverse;
+}
+@media (max-width: 480px) {
+  .printtools {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .printtools > * {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .preview {
+    padding: 10px;
+  }
+}
+.paper {
+  display: block;
+}
+.mast,
+.meta,
+.buyer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mast {
+  padding-bottom: 15px;
+  border-bottom: 2px solid;
+}
+.mast > div {
+  flex: 1;
+}
+.buyer > div + div {
+  border-left: 1px solid;
+  padding-left: 14px;
+}
+.mast strong {
+  font-size: 2em;
+  line-height: 1.2;
+}
+.mast img {
+  width: auto;
+  max-width: 100%;
+  max-height: 62px;
+}
+.meta,
+.buyer,
+.terms,
+.paper table,
+.thanks,
+.sign {
+  margin-top: 14px;
+}
+.meta,
+.buyer,
+.terms {
+  padding: 9px;
+}
+.meta,
+.paper th,
+.bold {
+  background: #eee;
+  font-weight: 700;
+}
+.buyer,
+.terms {
+  border: 1px solid;
+  border-radius: 5px;
+}
+.buyer > div {
+  flex: 1;
+}
+.sheet table {
+  font: inherit;
+  white-space: normal;
+  border-collapse: collapse;
+}
+.sheet td,
+.sheet th {
+  position: static;
+  border: 1px solid #333;
+  color: #111;
+  font-size: inherit;
+  padding: 5px 8px;
+}
+.sheet td:last-child,
+.sheet th:last-child:not(:first-child) {
+  text-align: right;
+}
+.sheet tr,
+.mast,
+.buyer,
+.thanks,
+.sign {
+  break-inside: avoid;
+}
+.terms {
+  white-space: pre-wrap;
+}
+.terms b {
+  display: block;
+  border-bottom: 1px solid;
+  margin-bottom: 5px;
+}
+.sign {
+  margin-left: auto;
+  width: fit-content;
+  text-align: center;
+}
+.sign img {
+  max-height: 55px;
+  max-width: 135px;
+  margin: auto;
+  border-bottom: 1px solid;
+}
+.thanks {
+  text-align: center;
+  border-top: 1px solid;
+  padding-top: 8px;
+}
+.thermal {
+  font:
+    12px/1.35 Arial,
+    sans-serif;
+  padding: 3mm 4mm;
+}
+.roll80 {
+  width: 80mm;
+}
+.roll58 {
+  width: 58mm;
+  padding: 3mm;
+  font-size: 11px;
+}
+.thermal .meta,
+.thermal .buyer {
+  display: block;
+}
+.thermal .mast,
+.thermal .meta {
+  text-align: center;
+}
+.thermal .mast img {
+  margin: auto;
+}
+.thermal .mast strong {
+  font-size: 1.5em;
+}
+.thermal .mast > div + div,
+.thermal .buyer > div + div {
+  padding: 0;
+  border: 0;
+}
+.thermal .meta span {
+  display: block;
+}
+.thermal .meta b + b {
+  margin-left: 5px;
+}
+.thermal .buyer br {
+  display: none;
+}
+.thermal .buyer b {
+  margin-right: 4px;
+}
+.thermal td,
+.thermal th,
+.thermal .buyer,
+.thermal .terms,
+.thermal .meta {
+  padding: 3px;
+}
+.thermal td:last-child {
+  white-space: nowrap;
+}
+.thermal .meta,
+.thermal .buyer,
+.thermal table,
+.thermal .terms,
+.thermal .sign,
+.thermal .thanks {
+  margin-top: 6px;
+}
+.printcopy {
+  visibility: hidden;
+  position: fixed;
+  left: -3000px;
+  top: 0;
+}
+@media print {
+  body:has(.printcopy) > :not(.printcopy),
+  dialog:has(.preview),
+  dialog:has(.preview)::backdrop {
+    display: none !important;
+  }
+  html:has(.printcopy),
+  body:has(.printcopy) {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .printcopy,
+  .printcopy * {
+    visibility: visible !important;
+  }
+  .printcopy {
+    position: static;
+    color-scheme: light;
+    print-color-adjust: exact;
+  }
+  .printcopy.a4 {
+    width: 100%;
+  }
+}
